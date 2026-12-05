@@ -1,14 +1,20 @@
+// the two neighbours of every letter
+const auto near = [] {
+    array<string, 128> near;
+    for (int i = 0; i < 26; ++i)
+        near['a' + i] = {char('a' + (i + 25) % 26), char('a' + (i + 1) % 26)};
+    return near;
+}();
+
 class Solution {
 public:
     string resultingString(string s) {
-        string ans;
-        for(char c : s){
-            if(!ans.empty() && 
-               (abs(c - ans.back()) == 1 || abs(c - ans.back()) == 25))
-                ans.pop_back();
+        string stack = " ";
+        for (char ch : s)
+            if (near[ch].contains(stack.back()))
+                stack.pop_back();
             else
-                ans.push_back(c);
-        }
-        return ans;
+                stack.push_back(ch);
+        return stack.substr(1);
     }
 };
