@@ -1,20 +1,22 @@
-// the two neighbours of every letter
-const auto near = [] {
-    array<string, 128> near;
-    for (int i = 0; i < 26; ++i)
-        near['a' + i] = {char('a' + (i + 25) % 26), char('a' + (i + 1) % 26)};
-    return near;
-}();
-
 class Solution {
+private:
+    static bool areConsecutive(char a, char b) {
+        int diff = a - b;
+        if (diff < 0) diff = -diff;
+        return diff == 1 || diff == 25;
+    }
+
 public:
     string resultingString(string s) {
-        string stack = " ";
-        for (char ch : s)
-            if (near[ch].contains(stack.back()))
-                stack.pop_back();
-            else
-                stack.push_back(ch);
-        return stack.substr(1);
+        string st;
+        st.reserve(s.size());
+        for (char c : s) {
+            if (!st.empty() && areConsecutive(st.back(), c)) {
+                st.pop_back();
+            } else {
+                st.push_back(c);
+            }
+        }
+        return st;
     }
 };
