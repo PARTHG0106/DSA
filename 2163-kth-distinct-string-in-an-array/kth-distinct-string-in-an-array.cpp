@@ -5,10 +5,11 @@ public:
         for(string &x : arr){
             freq[x]++;
         }
-        k--;
         for(string &x : arr){
-            if(freq[x] == 1 && k == 0) return x;
-            else if(freq[x] == 1) k--;
+            if(freq[x] == 1){
+                k--;
+                if(k == 0) return x;
+            }
         }
         return "";
     }
